@@ -73,3 +73,31 @@ def retire(path, name):
     c.execute("DELETE FROM heroes WHERE name = ?", (name,))
     conn.commit()
     conn.close()
+
+def print_roster(path):
+    for name, role, level in heroes_by_level(path):
+        print(f"  {name} the {role}, level {level}")
+
+
+def main(db_path="guild.db"):
+    create_table(db_path)
+    add_hero(db_path, "Brenna", "Warrior", 3)
+    add_hero(db_path, "Corwin", "Mage", 5)
+    add_hero(db_path, "Dax", "Rogue", 2)
+    add_hero(db_path, "Elsbeth", "Mage", 4)
+
+    print("By level:")
+    print_roster(db_path)
+    print(f"Mages: {heroes_in_role(db_path, 'Mage')}")
+    print(f"Average level: {average_level(db_path)}")
+    print(f"Heroes per role: {count_by_role(db_path)}")
+
+    level_up(db_path, "Dax")
+    retire(db_path, "Brenna")
+
+    print("After a level-up and a retirement:")
+    print_roster(db_path)
+
+
+if __name__ == "__main__":
+    main()
