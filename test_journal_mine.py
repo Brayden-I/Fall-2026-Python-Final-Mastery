@@ -1,3 +1,8 @@
+import os
+import unittest
+import tempfile
+
+import journal
 
 class TestJournalMine(unittest.TestCase):
     def setUp(self): # This is the setup method that the unittest will create it's own path to leave legitimate data untouched
