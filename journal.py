@@ -31,10 +31,6 @@ def read_entries(path):
             return res
     except FileNotFoundError:
         return []
-    if not os.path.exists(path):
-        return []
-    with open(path, 'r') as f:
-        return f.readlines()
 
 def total_gold(path):
     try:
